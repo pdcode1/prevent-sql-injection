@@ -6,7 +6,27 @@ content-type: application/json
     "name": "Ana' --",
     "password": "abc"
 }
-
 ###
+
+POST http://localhost:3000/login-secure HTTP/1.1
+content-type: application/json
+
+{
+    //"name": "Ana' --",  SQL INJECTION EXAMPLE
+    "name": "Ana",
+    "password": "1010"
+}
+###
+
+POST http://localhost:3000/login-secure HTTP/1.1
+content-type: application/json
+
+{
+    //"name": "Ana' --",  SQL INJECTION EXAMPLE
+    "name": "Ana' --",
+    "password": "abc"
+}
+###
+
 GET http://localhost:3000/health HTTP/1.1
 

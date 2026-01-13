@@ -122,3 +122,47 @@ SELECT * FROM users WHERE name = 'Pedro' OR 1=1 --'AND password = 'x'
   "data": { id: 1, name: 'Pedro', password: '1234' }
 }
 ```
+
+---
+
+## ✅ Login válido
+
+```
+POST http://localhost:3000/login-secure
+Content-Type: application/json
+
+{
+  "name": "Pedro",
+  "password": "1234"
+}
+```
+
+#### Response
+```
+
+{
+  "message": "Login successful",
+  "user": {
+    "id": 1,
+    "name": "Pedro"
+  }
+}
+```
+
+## ❌ Tentativa de SQL Injection (falha)
+```
+POST http://localhost:3000/login-secure
+Content-Type: application/json
+
+{
+  "name": "' OR 1=1 --",
+  "password": "x"
+}
+```
+
+#### Response
+```
+{
+  "error": "Invalid credentials"
+}
+```
