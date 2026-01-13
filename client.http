@@ -1,0 +1,12 @@
+POST http://localhost:3000/login-vulnerable HTTP/1.1
+content-type: application/json
+
+{
+    //"name": "Ana' --",  SQL INJECTION EXAMPLE
+    "name": "Ana' --",
+    "password": "abc"
+}
+
+###
+GET http://localhost:3000/health HTTP/1.1
+
