@@ -38,34 +38,18 @@ Ana	  | 1010
 
 ```
 
-### 🔓 Rota Vulnerável
+### Endpoints
 
-- Endpoint
-POST /login-vulnerable
+- POST /login-vulnerable
+- POST /login-secure
 
-Implementação (vulnerável)
+#### Implementação (vulnerável)
+```
 const query =
   `SELECT * FROM users WHERE name = '${name}' AND password = '${password}'`
+```
 
-
-➡️ A query é montada via concatenação de string, permitindo SQL Injection.
-
-❌ Login normal (credenciais corretas)
-POST http://localhost:3000/login-vulnerable
-Content-Type: application/json
-
-{
-  "name": "Pedro",
-  "password": "1234"
-}
-
-
-Response
-
-{
-  "message": "Login successful!",
-  "data": { id: 1, name: 'Pedro', password: '1234' }
-}
+> ➡️ A query é montada via concatenação de string, permitindo SQL Injection.
 
 ### 💣 SQL Injection — Bypass de Login
 
